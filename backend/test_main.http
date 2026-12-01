@@ -1,0 +1,27 @@
+# 图书管理系统手动接口测试，登录后把 token 填入变量。
+@base = http://127.0.0.1:8000
+@token = 请替换为登录响应中的token
+
+### 检查 MySQL 和业务表
+GET {{base}}/api/health
+
+### 管理员登录
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"123456"}
+
+### 查询馆藏
+GET {{base}}/api/books?page=1&page_size=10
+Authorization: Bearer {{token}}
+
+### 首页统计
+GET {{base}}/api/statistics
+Authorization: Bearer {{token}}
+
+### 借阅申请（需要读者 token）
+POST {{base}}/api/loans
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"book_id":30}
